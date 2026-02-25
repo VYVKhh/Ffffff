@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Fatima | فاطمة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+-webkit-tap-highlight-color: transparent;
+}
+
+body{
+overflow:hidden;
+background:#ffeaf4;
+}
+
+.container{
+display:flex;
+width:500%;
+height:100vh;
+transition:0.7s cubic-bezier(.77,0,.18,1);
+}
+
+.page{
+width:100vw;
+height:100vh;
+flex-shrink:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:25px;
+position:relative;
+}
+
+/* خلفيات */
+.p1{background:linear-gradient(135deg,#ffd6ec,#ffeef7);}
+.p2{background:linear-gradient(135deg,#ffe4f3,#fff5fb);}
+.p3{background:linear-gradient(135deg,#ffd1ea,#ffe9f7);}
+.p4{background:linear-gradient(135deg,#fff0f7,#ffffff);}
+.p5{background:linear-gradient(135deg,#fff,#ffe4f3);}
+
+h1{
+color:#ff4fa3;
+margin-bottom:15px;
+font-size:28px;
+}
+
+p{
+color:#ff6bb5;
+line-height:1.9;
+font-size:16px;
+}
+
+.name{
+font-size:32px;
+font-weight:bold;
+color:#ff4fa3;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ff99cc;}
+to{text-shadow:0 0 25px #ff4fa3;}
+}
+
+.btn{
+margin-top:25px;
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff7ac6,#ff9ad5);
+color:white;
+font-size:16px;
+box-shadow:0 10px 25px rgba(255,105,180,0.3);
+}
+
+.gift{
+width:180px;
+height:180px;
+background:linear-gradient(45deg,#ff8cc6,#ffb6e6);
+border-radius:25px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+margin-top:20px;
+transition:0.8s;
+}
+
+.gift.open{
+transform:rotateY(180deg) scale(0.7);
+opacity:0;
+}
+
+.date{
+font-size:22px;
+margin-top:10px;
+color:#ff4fa3;
+font-weight:bold;
+}
+
+/* قلوب */
+.heart{
+position:absolute;
+width:14px;
+height:14px;
+background:pink;
+transform:rotate(45deg);
+animation:floatUp 5s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+content:"";
+position:absolute;
+width:14px;
+height:14px;
+background:pink;
+border-radius:50%;
+}
+
+.heart::before{top:-7px;left:0;}
+.heart::after{left:-7px;top:0;}
+
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(45deg);opacity:1;}
+100%{transform:translateY(-800px) rotate(45deg);opacity:0;}
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container" id="container">
+
+<!-- صفحة 1 -->
+<div class="page p1">
+<div class="name">Fatima | فاطمة</div>
+<p style="margin-top:20px;">اضغطي للبدء</p>
+<button class="btn" onclick="next()">ابدأ</button>
+</div>
+
+<!-- صفحة 2 -->
+<div class="page p2">
+<h1>في يوم مميز</h1>
+<p>وُلد أجمل قلب في هذا العالم</p>
+<div class="date">2005 / 2 / 9</div>
+<button class="btn" onclick="next()">التالي</button>
+</div>
+
+<!-- صفحة 3 -->
+<div class="page p3">
+<h1>مفاجأة صغيرة</h1>
+<p>افتحي الصندوق</p>
+<div class="gift" id="gift" onclick="openGift()">اضغطي هنا</div>
+</div>
+
+<!-- صفحة 4 -->
+<div class="page p4">
+<h1>فاطمة</h1>
+<p>
+ضحكتك تنوّر الدنيا<br>
+وجودك يغيّر كل شيء للأجمل
+</p>
+<button class="btn" onclick="next()">استمرّي</button>
+</div>
+
+<!-- صفحة 5 -->
+<!-- صفحة 5 -->
+<div class="page p5">
+<h1 class="name">Fatima | فاطمة</h1>
+<p style="margin-top:20px;">
+🎂 عيد ميلاد سعيد 🎂<br>
+أتمنى لك حياة مليئة بالسعادة<br>
+وأيام أجمل من الخيال<br>
+وسنين كلها نجاح وحب
+</p>
+
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6d6c8fdfab.mp3?filename=happy-birthday-to-you-piano-10704.mp3">
+</audio>
+
+<script>
+let index=0;
+const container=document.getElementById("container");
+
+function next(){
+if(index<4){
+index++;
+container.style.transform=`translateX(-${index*100}vw)`;
+}
+}
+
+function openGift(){
+const gift=document.getElementById("gift");
+gift.classList.add("open");
+setTimeout(()=>{
+next();
+startHearts();
+},800);
+}
+
+function startHearts(){
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="-20px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},300);
+}
+
+/* سحب للجوال */
+let startX=0;
+
+document.addEventListener("touchstart",e=>{
+startX=e.touches[0].clientX;
+});
+
+document.addEventListener("touchend",e=>{
+let endX=e.changedTouches[0].clientX;
+if(startX-endX>50){
+next();
+}
+});
+</script>
+
+</body>
+</html>
